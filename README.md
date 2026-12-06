@@ -150,7 +150,6 @@ Opciones al principio de `Mod_Progresion.lua` (tabla `CFG`):
 
 ### Verificar IDs antes de usarlo en producción
 
-El script se ha probado con entornos simulados, **no en un servidor real**. Los IDs de jefes están escritos de memoria. Ejecuta esto en la base **world** y comprueba que los nombres son los esperados:
 
 ```sql
 SELECT entry, name FROM creature_template WHERE entry IN (11519,3654,639,4275,4829,1716,7800,4421,3977,7358,2748,7267,12201,5709,9019,10363,11501,11486,11496,1853,10440,11502,11583,14834,15339,15727,17536,17377,17942,17882,18344,18373,18096,18473,18708,17798,16808,19220,17977,20912,17881,24664,15690,19044,17257,21212,19622,17968,22917,25315,23954,26723,29120,29311,26632,31134,29306,27978,28923,27656,26861,26533,35451,36502,36658,15990,28860,28859,33288,34564,10184,36597,39863);
@@ -185,11 +184,6 @@ Mensajes con prefijo `MOD_PROG` (`SendAddonMessage`), campos separados por `|`:
 - En 3.3.5 no existe `RegisterAddonMessagePrefix`; el addon filtra por prefijo en `CHAT_MSG_ADDON`.
 - Si cambias a mano `mode` en la base de datos, el adelanto de Vanilla de los Caballeros de la Muerte no se aplica; usa `.progreso aventura progresion`.
 
-### Limitaciones conocidas
-
-- Probado únicamente con entornos simulados.
-- Pendiente de comprobar en un servidor real: los IDs de jefes, los IDs de logro de Halls of Reflection y cómo queda el tamaño de la ventana de bienvenida.
-- Los nombres de jefes en el addon están en inglés (coinciden con la base de datos).
 
 ---
 
@@ -328,7 +322,6 @@ Options at the top of `Mod_Progresion.lua` (`CFG` table):
 
 ### Verify IDs before using in production
 
-The script has been tested only with simulated environments, **not on a real server**. Boss IDs were written from memory. Run this against the **world** database and check that the names are the expected ones:
 
 ```sql
 SELECT entry, name FROM creature_template WHERE entry IN (11519,3654,639,4275,4829,1716,7800,4421,3977,7358,2748,7267,12201,5709,9019,10363,11501,11486,11496,1853,10440,11502,11583,14834,15339,15727,17536,17377,17942,17882,18344,18373,18096,18473,18708,17798,16808,19220,17977,20912,17881,24664,15690,19044,17257,21212,19622,17968,22917,25315,23954,26723,29120,29311,26632,31134,29306,27978,28923,27656,26861,26533,35451,36502,36658,15990,28860,28859,33288,34564,10184,36597,39863);
@@ -363,11 +356,7 @@ Messages with the `MOD_PROG` prefix (`SendAddonMessage`), fields separated by `|
 - `RegisterAddonMessagePrefix` does not exist in 3.3.5; the addon filters by prefix in `CHAT_MSG_ADDON`.
 - If you edit `mode` by hand in the database, the Death Knight Vanilla head start is not applied; use `.progreso aventura progresion`.
 
-### Known limitations
 
-- Tested only with simulated environments.
-- Still to be checked on a real server: boss IDs, the Halls of Reflection achievement IDs, and how the welcome window size looks.
-- Boss names in the addon are in English (they match the database).
 
  ### Screenshots
 <img width="594" height="575" alt="1" src="https://github.com/user-attachments/assets/ffc162ec-c14c-4c86-a538-9c4cf677efe1" />
