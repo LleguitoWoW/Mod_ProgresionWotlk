@@ -368,3 +368,10 @@ Messages with the `MOD_PROG` prefix (`SendAddonMessage`), fields separated by `|
 - Tested only with simulated environments.
 - Still to be checked on a real server: boss IDs, the Halls of Reflection achievement IDs, and how the welcome window size looks.
 - Boss names in the addon are in English (they match the database).
+
+ ### Screenshots
+<img width="594" height="575" alt="1" src="https://github.com/user-attachments/assets/ffc162ec-c14c-4c86-a538-9c4cf677efe1" />
+<img width="587" height="572" alt="2" src="https://github.com/user-attachments/assets/3c038be4-5c8e-4d83-ba82-b1491d7ad144" />
+<img width="695" height="739" alt="3" src="https://github.com/user-attachments/assets/2ccd0359-fb5b-49b5-9e20-82ea3376de91" />
+
+
