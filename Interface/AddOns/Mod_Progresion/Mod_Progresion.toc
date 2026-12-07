@@ -2,7 +2,7 @@
 ## Title: Mod Progresion
 ## Title-esES: Mod Progresión
 ## Notes: Progresión por fases (Vanilla / TBC / WotLK) sincronizada con el servidor. Comando: /progreso
-## Author: Lleguito
+## Author: Mod_Progresion
 ## Version: 1.0.0
 ## SavedVariablesPerCharacter: ModProgresionDB
 

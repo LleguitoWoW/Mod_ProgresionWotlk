@@ -276,14 +276,14 @@ local STR = {
         choice_free_desc = "Acceso libre a todas las mazmorras y bandas. No se aplica ninguna restricción.",
         choice_note  = "La elección es definitiva (solo un GM puede cambiarla). Si subes de nivel sin elegir, se asignará Aventura libre.",
         help_title   = "Bienvenido a Mod Progresión",
-        help_text    = "Este servidor reparte las |cffffd100mazmorras y bandas|r en |cffffd1008 fases|r, de Vanilla a Wrath:\n\n" ..
-                       "  |cff80ff801.|r Vanilla: mazmorras, después bandas\n" ..
-                       "  |cff80ff802.|r The Burning Crusade: mazmorras Normal, Heroico y bandas\n" ..
-                       "  |cff80ff803.|r Wrath of the Lich King: mazmorras Normal, Heroico y bandas\n\n" ..
-                       "Para pasar a la siguiente fase debes completar |cffffd100todo|r el contenido de la actual matando a su jefe final. " ..
+        help_text    = "Este servidor reparte las |cff7a1a0amazmorras y bandas|r en |cff7a1a0a8 fases|r, de Vanilla a Wrath:\n\n" ..
+                       "  |cff1f5c1a1.|r Vanilla: mazmorras, después bandas\n" ..
+                       "  |cff1f5c1a2.|r The Burning Crusade: mazmorras Normal, Heroico y bandas\n" ..
+                       "  |cff1f5c1a3.|r Wrath of the Lich King: mazmorras Normal, Heroico y bandas\n\n" ..
+                       "Para pasar a la siguiente fase debes completar |cff7a1a0atodo|r el contenido de la actual matando a su jefe final. " ..
                        "Si intentas entrar en una instancia que aún no tienes desbloqueada, volverás a tu punto de hogar.\n\n" ..
-                       "|cffc41f3bCaballeros de la Muerte|r: si eliges progresión, todo Vanilla se marca como completado y empiezas directamente en TBC.\n\n" ..
-                       "Consulta tu avance y el jefe que debes matar con |cffffd100/progreso|r o con el botón de la calavera del minimapa.\n\n" ..
+                       "|cff9a1020Caballeros de la Muerte|r: si eliges progresión, todo Vanilla se marca como completado y empiezas directamente en TBC.\n\n" ..
+                       "Consulta tu avance y el jefe que debes matar con |cff7a1a0a/progreso|r o con el botón de la calavera del minimapa.\n\n" ..
                        "A continuación elegirás cómo quieres jugar: con progresión o libre.",
         next_btn     = "Siguiente",
         back_btn     = "Atrás",
@@ -340,14 +340,14 @@ local STR = {
         choice_free_desc = "Free access to all dungeons and raids. No restrictions apply.",
         choice_note  = "The choice is permanent (only a GM can change it). If you level up without choosing, Free adventure is assigned.",
         help_title   = "Welcome to Mod Progression",
-        help_text    = "This server splits |cffffd100dungeons and raids|r into |cffffd1008 phases|r, from Vanilla to Wrath:\n\n" ..
-                       "  |cff80ff801.|r Vanilla: dungeons, then raids\n" ..
-                       "  |cff80ff802.|r The Burning Crusade: Normal dungeons, Heroic dungeons and raids\n" ..
-                       "  |cff80ff803.|r Wrath of the Lich King: Normal dungeons, Heroic dungeons and raids\n\n" ..
-                       "To move on to the next phase you must complete |cffffd100all|r the content of the current one by killing its final boss. " ..
+        help_text    = "This server splits |cff7a1a0adungeons and raids|r into |cff7a1a0a8 phases|r, from Vanilla to Wrath:\n\n" ..
+                       "  |cff1f5c1a1.|r Vanilla: dungeons, then raids\n" ..
+                       "  |cff1f5c1a2.|r The Burning Crusade: Normal dungeons, Heroic dungeons and raids\n" ..
+                       "  |cff1f5c1a3.|r Wrath of the Lich King: Normal dungeons, Heroic dungeons and raids\n\n" ..
+                       "To move on to the next phase you must complete |cff7a1a0aall|r the content of the current one by killing its final boss. " ..
                        "If you try to enter an instance you have not unlocked yet, you will be sent back to your hearthstone location.\n\n" ..
-                       "|cffc41f3bDeath Knights|r: if you choose progression, all of Vanilla is marked as completed and you start directly in TBC.\n\n" ..
-                       "Check your progress and the boss you need to kill with |cffffd100/progreso|r or the skull button on the minimap.\n\n" ..
+                       "|cff9a1020Death Knights|r: if you choose progression, all of Vanilla is marked as completed and you start directly in TBC.\n\n" ..
+                       "Check your progress and the boss you need to kill with |cff7a1a0a/progreso|r or the skull button on the minimap.\n\n" ..
                        "Next you will choose how to play: with progression or free.",
         next_btn     = "Next",
         back_btn     = "Back",
@@ -758,22 +758,20 @@ local function askConfirm(kind)
     StaticPopup_Show("MODPROG_CONFIRM", T(kind == "progresion" and "confirm_prog" or "confirm_free"))
 end
 
+-- Texturas (carpeta Textures del addon). 512x512 y 256x256: el cliente 3.3.5 exige potencias de 2
+local TEX_BG  = "Interface\\AddOns\\Mod_Progresion\\Textures\\ParchmentBG.tga"
+local TEX_FIG = "Interface\\AddOns\\Mod_Progresion\\Textures\\DwarfGnome.tga"
+local INK     = { 0.20, 0.11, 0.03 }   -- tinta marron oscuro (texto sobre pergamino)
+local INK_RED = { 0.45, 0.08, 0.02 }   -- titulos y avisos
+local INK_DIM = { 0.35, 0.25, 0.15 }
+
+local function ink(fs, c) fs:SetTextColor(c[1], c[2], c[3]) end
+
 local function createChoiceUI()
-    local ok, f = pcall(CreateFrame, "Frame", "ModProgChoiceFrame", UIParent, "UIPanelDialogTemplate")
-    if not ok or not f then
-        f = CreateFrame("Frame", "ModProgChoiceFrame", UIParent)
-        f:SetBackdrop({
-            bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-            edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-            tile = true, tileSize = 32, edgeSize = 32,
-            insets = { left = 11, right = 12, top = 12, bottom = 11 },
-        })
-        local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
-        close:SetPoint("TOPRIGHT", -4, -4)
-    end
+    local f = CreateFrame("Frame", "ModProgChoiceFrame", UIParent)
     choiceFrame = f
-    f:SetSize(460, 450)
-    f:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
+    f:SetSize(512, 512)
+    f:SetPoint("CENTER", UIParent, "CENTER", 0, 20)
     f:SetFrameStrata("DIALOG")
     f:SetMovable(true)
     f:EnableMouse(true)
@@ -783,61 +781,78 @@ local function createChoiceUI()
     f:SetScript("OnDragStop", f.StopMovingOrSizing)
     f:Hide()
 
-    ch.title = _G["ModProgChoiceFrameTitle"]
-    if not ch.title then
-        ch.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        ch.title:SetPoint("TOP", f, "TOP", 0, -10)
-    end
+    -- Fondo de pergamino (ocupa toda la ventana) e imagen decorativa abajo a la derecha
+    local bg = f:CreateTexture(nil, "BACKGROUND")
+    bg:SetAllPoints(f)
+    bg:SetTexture(TEX_BG)
+
+    local fig = f:CreateTexture(nil, "ARTWORK")
+    fig:SetSize(190, 190)
+    fig:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 10)
+    fig:SetTexture(TEX_FIG)
+
+    local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+    close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -6, -6)
+
+    ch.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    ch.title:SetPoint("TOP", f, "TOP", 0, -18)
+    ink(ch.title, INK_RED)
 
     -- ===== Pagina 1: explicacion =====
     ch.help = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    ch.help:SetPoint("TOPLEFT", f, "TOPLEFT", 24, -42)
-    ch.help:SetWidth(412); ch.help:SetHeight(340)
+    ch.help:SetPoint("TOPLEFT", f, "TOPLEFT", 30, -52)
+    ch.help:SetWidth(452)
     ch.help:SetJustifyH("LEFT"); ch.help:SetJustifyV("TOP")
+    ink(ch.help, INK)
 
     ch.nextBtn = CreateFrame("Button", "ModProgChoiceNext", f, "UIPanelButtonTemplate")
     ch.nextBtn:SetSize(140, 26)
-    ch.nextBtn:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -20, 18)
+    ch.nextBtn:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 28, 26)
     ch.nextBtn:SetScript("OnClick", function() MP.SetChoicePage(2) end)
 
     -- ===== Pagina 2: seleccion =====
     ch.intro = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    ch.intro:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -42)
-    ch.intro:SetWidth(420); ch.intro:SetHeight(30)
+    ch.intro:SetPoint("TOPLEFT", f, "TOPLEFT", 30, -52)
+    ch.intro:SetWidth(452)
     ch.intro:SetJustifyH("LEFT"); ch.intro:SetJustifyV("TOP")
+    ink(ch.intro, INK)
 
     ch.progBtn = CreateFrame("Button", "ModProgChoiceProg", f, "UIPanelButtonTemplate")
-    ch.progBtn:SetSize(420, 30)
-    ch.progBtn:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -82)
+    ch.progBtn:SetSize(452, 30)
+    ch.progBtn:SetPoint("TOPLEFT", f, "TOPLEFT", 30, -92)
     ch.progBtn:SetScript("OnClick", function() askConfirm("progresion") end)
 
     ch.progDesc = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    ch.progDesc:SetPoint("TOPLEFT", f, "TOPLEFT", 24, -118)
-    ch.progDesc:SetWidth(412); ch.progDesc:SetHeight(40)
+    ch.progDesc:SetPoint("TOPLEFT", f, "TOPLEFT", 36, -128)
+    ch.progDesc:SetWidth(440)
     ch.progDesc:SetJustifyH("LEFT"); ch.progDesc:SetJustifyV("TOP")
+    ink(ch.progDesc, INK)
 
     ch.freeBtn = CreateFrame("Button", "ModProgChoiceFree", f, "UIPanelButtonTemplate")
-    ch.freeBtn:SetSize(420, 30)
-    ch.freeBtn:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -172)
+    ch.freeBtn:SetSize(452, 30)
+    ch.freeBtn:SetPoint("TOPLEFT", f, "TOPLEFT", 30, -180)
     ch.freeBtn:SetScript("OnClick", function() askConfirm("libre") end)
 
     ch.freeDesc = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    ch.freeDesc:SetPoint("TOPLEFT", f, "TOPLEFT", 24, -208)
-    ch.freeDesc:SetWidth(412); ch.freeDesc:SetHeight(40)
+    ch.freeDesc:SetPoint("TOPLEFT", f, "TOPLEFT", 36, -216)
+    ch.freeDesc:SetWidth(440)
     ch.freeDesc:SetJustifyH("LEFT"); ch.freeDesc:SetJustifyV("TOP")
+    ink(ch.freeDesc, INK)
 
     ch.note = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    ch.note:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -268)
-    ch.note:SetWidth(420); ch.note:SetHeight(50)
+    ch.note:SetPoint("TOPLEFT", f, "TOPLEFT", 30, -262)
+    ch.note:SetWidth(452)
     ch.note:SetJustifyH("LEFT"); ch.note:SetJustifyV("TOP")
+    ink(ch.note, INK_RED)
 
     ch.backBtn = CreateFrame("Button", "ModProgChoiceBack", f, "UIPanelButtonTemplate")
     ch.backBtn:SetSize(140, 26)
-    ch.backBtn:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 20, 18)
+    ch.backBtn:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 28, 26)
     ch.backBtn:SetScript("OnClick", function() MP.SetChoicePage(1) end)
 
-    ch.pageText = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    ch.pageText:SetPoint("BOTTOM", f, "BOTTOM", 0, 24)
+    ch.pageText = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    ch.pageText:SetPoint("LEFT", ch.nextBtn, "RIGHT", 14, 0)
+    ink(ch.pageText, INK_DIM)
 
     MP.choicePage = 1
 end
