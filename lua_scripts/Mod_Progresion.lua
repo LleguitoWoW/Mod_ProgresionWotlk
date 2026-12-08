@@ -13,6 +13,7 @@
       .progreso add <map> <dif> -> (solo GM) marca una instancia como completada
       .progreso reset           -> (solo GM) borra tu progreso
       .progreso status          -> estado del sistema (activado/desactivado)
+      .progreso hello           -> lo envia el addon al entrar: marca que el jugador lo tiene (textos desde el addon)
       .progreso aventura progresion|libre -> elige el tipo de aventura (definitivo; GM puede cambiarlo / 'reset')
       .progreso on | off        -> (solo GM, o 'progreso on|off' desde la consola) activa/desactiva el mod
 ]]
@@ -293,6 +294,34 @@ local function sendAddon(player, msg)
 end
 
 ------------------------------------------------------------------------
+-- MENSAJES AL JUGADOR
+-- El servidor no sabe en que idioma juega cada uno, asi que los textos los pone el ADDON (es/en).
+--  * notify(player, codigo, ...): envia "MSG|codigo|args" al addon. Si el jugador NO tiene el addon
+--    (no ha enviado ".progreso hello"), recibe ademas el texto en espanol de FALLBACK[codigo].
+--  * chat(player, texto): solo texto en espanol, para avisos que el addon ya muestra por su cuenta
+--    (DONE, MODE, STATUS) y que solo hacen falta a quien no lo tiene.
+------------------------------------------------------------------------
+local HAS_ADDON = {}   -- guid -> true cuando el addon se ha identificado
+local FALLBACK  = {}   -- codigo -> function(player, ...) con el texto en espanol
+
+local function hasAddon(player) return HAS_ADDON[player:GetGUIDLow()] == true end
+
+local function chat(player, text)
+    if not hasAddon(player) then player:SendBroadcastMessage(text) end
+end
+
+local function notify(player, code, ...)
+    if isBot(player) then return end
+    local parts = { "MSG", code }
+    for _, a in ipairs({ ... }) do parts[#parts + 1] = tostring(a) end
+    sendAddon(player, table.concat(parts, "|"))
+    if not hasAddon(player) then
+        local fb = FALLBACK[code]
+        if fb then fb(player, ...) end
+    end
+end
+
+------------------------------------------------------------------------
 -- TIPO DE AVENTURA POR PERSONAJE  (1 = con progresion, 0 = libre, nil = sin elegir)
 ------------------------------------------------------------------------
 local MODE = {}   -- guid -> { mode = 0|1|nil, start = nivel inicial, source = "player|auto|legacy|gm" }
@@ -376,8 +405,7 @@ local function grantClassHeadStart(player)
         end
     end
     if n > 0 then
-        player:SendBroadcastMessage("|cffffd100[Progresión] Como Caballero de la Muerte, todo el contenido de Vanilla " ..
-            "se ha marcado como completado.|r")
+        notify(player, "dk_head")
     end
 end
 
@@ -386,9 +414,9 @@ local function setMode(player, mode, source)
     if mode == 1 then grantClassHeadStart(player) end
     notifyMode(player, true)
     if mode == 1 then
-        player:SendBroadcastMessage("|cff00ff00[Progresión] Aventura elegida: CON progresión.|r")
+        chat(player, "|cff00ff00[Progresión] Aventura elegida: CON progresión.|r")
     else
-        player:SendBroadcastMessage("|cff66ccff[Progresión] Aventura elegida: LIBRE (sin progresión).|r")
+        chat(player, "|cff66ccff[Progresión] Aventura elegida: LIBRE (sin progresión).|r")
     end
 end
 
@@ -397,9 +425,9 @@ local function applyDefault(player)
     saveMode(player, CFG.DEFAULT_MODE, "auto")
     notifyMode(player, true)
     if CFG.DEFAULT_MODE == 1 then
-        player:SendBroadcastMessage("|cffffd100[Progresión] Has subido de nivel sin elegir: se te ha asignado Aventura CON progresión.|r")
+        chat(player, "|cffffd100[Progresión] Has subido de nivel sin elegir: se te ha asignado Aventura CON progresión.|r")
     else
-        player:SendBroadcastMessage("|cffffd100[Progresión] Has subido de nivel sin elegir: se te ha asignado Aventura LIBRE (sin progresión).|r")
+        chat(player, "|cffffd100[Progresión] Has subido de nivel sin elegir: se te ha asignado Aventura LIBRE (sin progresión).|r")
     end
 end
 
@@ -475,14 +503,7 @@ local function enforce(player)
     local cur  = currentPhase(set)
     if cur >= req then return end
 
-    local lbl = diffLabel(i, diff)
-    local msg = string.format(
-        "|cffff0000[Progresión] No puedes entrar a %s%s. Requiere la Fase %d (%s). " ..
-        "Tu fase actual es la %d (%s): te faltan %d por completar.|r",
-        i.name, lbl ~= "" and (" (" .. lbl .. ")") or "", req, PHASES[req].name,
-        cur, PHASES[cur].name, missingInPhase(set, cur))
-    player:SendBroadcastMessage(msg)
-    player:SendAreaTriggerMessage("|cffff0000Instancia bloqueada: completa la Fase " .. cur .. " primero.|r")
+    notify(player, "blocked", map:GetMapId(), diff, req, cur, missingInPhase(set, cur))
     teleportHome(player)
 end
 
@@ -517,15 +538,15 @@ local function markCompleted(player, mapId, diff)
     local after = currentPhase(set)
 
     local lbl = diffLabel(i, diff)
-    player:SendBroadcastMessage(string.format("|cff00ff00[Progresión] Instancia completada: %s%s|r",
+    chat(player, string.format("|cff00ff00[Progresión] Instancia completada: %s%s|r",
         i.name, lbl ~= "" and (" (" .. lbl .. ")") or ""))
     sendAddon(player, "DONE|" .. key .. "|" .. after)
 
     if after > before then
         if after > #PHASES then
-            player:SendBroadcastMessage("|cffffd100[Progresión] ¡Has completado TODA la progresión!|r")
+            chat(player, "|cffffd100[Progresión] ¡Has completado TODA la progresión!|r")
         else
-            player:SendBroadcastMessage(string.format(
+            chat(player, string.format(
                 "|cffffd100[Progresión] ¡Fase %d desbloqueada: %s!|r", after, PHASES[after].name))
         end
     end
@@ -651,6 +672,7 @@ end
 local function onLogout(event, player)
     CACHE[player:GetGUIDLow()] = nil
     MODE[player:GetGUIDLow()] = nil
+    HAS_ADDON[player:GetGUIDLow()] = nil
 end
 
 local function onMapChange(event, player)
@@ -670,11 +692,7 @@ local function broadcastStatus()
     for _, p in pairs(list) do
         if not isBot(p) then
             sendAddon(p, "STATUS|" .. (ENABLED and "1" or "0"))
-            if ENABLED then
-                p:SendBroadcastMessage("|cff00ff00[Progresión] El sistema de progresión ha sido ACTIVADO.|r")
-            else
-                p:SendBroadcastMessage("|cffff8000[Progresión] El sistema de progresión ha sido DESACTIVADO: ya no hay restricciones de entrada.|r")
-            end
+            notify(p, ENABLED and "sys_on" or "sys_off")
         end
     end
 end
@@ -709,6 +727,37 @@ local function summary(player)
     end
 end
 
+-- Textos en espanol para jugadores SIN addon (los codigos son los mismos que traduce el addon)
+FALLBACK.dk_head = function(p)
+    p:SendBroadcastMessage("|cffffd100[Progresión] Como Caballero de la Muerte, todo el contenido de Vanilla se ha marcado como completado.|r")
+end
+FALLBACK.blocked = function(p, mapId, diff, req, cur, missing)
+    local i = INSTANCES[mapId]
+    local lbl = diffLabel(i, diff)
+    p:SendBroadcastMessage(string.format(
+        "|cffff0000[Progresión] No puedes entrar a %s%s. Requiere la Fase %d (%s). " ..
+        "Tu fase actual es la %d (%s): te faltan %d por completar.|r",
+        i.name, lbl ~= "" and (" (" .. lbl .. ")") or "", req, PHASES[req].name, cur, PHASES[cur].name, missing))
+    p:SendAreaTriggerMessage("|cffff0000Instancia bloqueada: completa la Fase " .. cur .. " primero.|r")
+end
+FALLBACK.sys_on  = function(p) p:SendBroadcastMessage("|cff00ff00[Progresión] El sistema de progresión ha sido ACTIVADO.|r") end
+FALLBACK.sys_off = function(p) p:SendBroadcastMessage("|cffff8000[Progresión] El sistema de progresión ha sido DESACTIVADO: ya no hay restricciones de entrada.|r") end
+FALLBACK.summary = function(p) summary(p) end
+FALLBACK.status  = function(p, on)
+    p:SendBroadcastMessage("[Progresión] Estado del sistema: " .. (on == 1 and "|cff00ff00ACTIVADO|r" or "|cffff8000DESACTIVADO|r"))
+end
+FALLBACK.choose_disabled = function(p) p:SendBroadcastMessage("|cffff8000[Progresión] El sistema está desactivado: no hace falta elegir aventura.|r") end
+FALLBACK.choose_locked   = function(p) p:SendBroadcastMessage("|cffff0000[Progresión] Tu aventura ya está elegida y no se puede cambiar. Contacta con un GM.|r") end
+FALLBACK.gm_only    = function(p) p:SendBroadcastMessage("|cffff0000Solo para GM.|r") end
+FALLBACK.mode_reset = function(p) p:SendBroadcastMessage("[Progresión] Elección de aventura reiniciada.") end
+FALLBACK.mode_info  = function(p, mode)
+    local label = (mode == 1) and "CON progresión" or ((mode == 0) and "LIBRE (sin progresión)" or "sin elegir")
+    p:SendBroadcastMessage("[Progresión] Tipo de aventura: " .. label .. " (uso: .progreso aventura progresion o libre)")
+end
+FALLBACK.add_usage  = function(p) p:SendBroadcastMessage("Uso: .progreso add <mapId> [dificultad]") end
+FALLBACK.reset_done = function(p) p:SendBroadcastMessage("[Progresión] Progreso reiniciado.") end
+FALLBACK.usage      = function(p) p:SendBroadcastMessage("Uso: .progreso [sync / status / aventura progresion o libre / on / off / add <mapId> [dif] / reset]") end
+
 local function onCommand(event, player, command)
     local cmd, rest = string.lower(command or ""):match("^(%S+)%s*(.*)$")
     if cmd ~= "progreso" then return end
@@ -732,65 +781,64 @@ local function onCommand(event, player, command)
         syncAll(player)
     elseif rest == "" then
         checkAchievements(player)
-        summary(player)
         syncAll(player)
+        notify(player, "summary")
+    elseif rest == "hello" then
+        HAS_ADDON[player:GetGUIDLow()] = true   -- el addon se identifica: ya no hace falta el texto en espanol
     elseif rest == "status" then
-        player:SendBroadcastMessage("[Progresión] Estado del sistema: " ..
-            (ENABLED and "|cff00ff00ACTIVADO|r" or "|cffff8000DESACTIVADO|r"))
+        notify(player, "status", ENABLED and 1 or 0)
     elseif rest:match("^aventura") then
         local arg = rest:match("^aventura%s+(%S+)")
         local row = getModeRow(player) or ensureModeRow(player)
         if arg == "progresion" or arg == "libre" then
             if not ENABLED then
-                player:SendBroadcastMessage("|cffff8000[Progresión] El sistema está desactivado: no hace falta elegir aventura.|r")
+                notify(player, "choose_disabled")
             elseif row.mode ~= nil and not isAdmin(player) then
-                player:SendBroadcastMessage("|cffff0000[Progresión] Tu aventura ya está elegida y no se puede cambiar. Contacta con un GM.|r")
+                notify(player, "choose_locked")
             else
                 setMode(player, arg == "progresion" and 1 or 0, row.mode ~= nil and "gm" or "player")
                 syncAll(player)
             end
         elseif arg == "reset" then
             if not isAdmin(player) then
-                player:SendBroadcastMessage("|cffff0000Solo para GM.|r")
+                notify(player, "gm_only")
             else
                 saveMode(player, nil, "", player:GetLevel())
                 notifyMode(player, true)
-                player:SendBroadcastMessage("[Progresión] Elección de aventura reiniciada.")
+                notify(player, "mode_reset")
             end
         else
-            local label = row.mode == 1 and "CON progresión" or (row.mode == 0 and "LIBRE (sin progresión)" or "sin elegir")
-            player:SendBroadcastMessage("[Progresión] Tipo de aventura: " .. label ..
-                "  |  uso: .progreso aventura progresion | libre")
+            notify(player, "mode_info", row.mode == nil and "n" or row.mode)
         end
     elseif rest == "on" or rest == "off" then
         if not isAdmin(player) then
-            player:SendBroadcastMessage("|cffff0000Solo para GM.|r")
+            notify(player, "gm_only")
         else
             setEnabled(rest == "on")
         end
     elseif rest:match("^add") then
         if not isAdmin(player) then
-            player:SendBroadcastMessage("|cffff0000Solo para GM.|r")
+            notify(player, "gm_only")
         else
             local m, d = rest:match("^add%s+(%d+)%s*(%d*)")
             m, d = tonumber(m), tonumber(d) or 0
             if m and INSTANCES[m] then
                 markCompleted(player, m, d)
             else
-                player:SendBroadcastMessage("Uso: .progreso add <mapId> [dificultad]")
+                notify(player, "add_usage")
             end
         end
     elseif rest == "reset" then
         if not isAdmin(player) then
-            player:SendBroadcastMessage("|cffff0000Solo para GM.|r")
+            notify(player, "gm_only")
         else
             CharDBExecute("DELETE FROM " .. CFG.TABLE .. " WHERE guid = " .. player:GetGUIDLow())
             CACHE[player:GetGUIDLow()] = {}
-            player:SendBroadcastMessage("[Progresión] Progreso reiniciado.")
+            notify(player, "reset_done")
             syncAll(player)
         end
     else
-        player:SendBroadcastMessage("Uso: .progreso | sync | status | aventura progresion|libre | on | off | add <mapId> [dif] | reset")
+        notify(player, "usage")
     end
     return false -- comando consumido
 end

@@ -256,6 +256,20 @@ local STR = {
         synced       = "Sincronizado: %s",
         updated      = "Actualizado: %s",
         done_msg     = "Instancia completada: %s",
+        toast_done   = "¡Instancia completada!",
+        toast_phase  = "¡Fase desbloqueada!",
+        toast_all    = "¡Progresión completa!",
+        toast_test   = "Mazmorra de prueba",
+        tab_settings = "Ajustes",
+        set_lang     = "Idioma",
+        set_toast    = "Aviso de logro",
+        set_hint     = "Es la ventana que aparece al completar una instancia. Puedes colocarla donde quieras en la pantalla.",
+        set_test     = "Probar",
+        set_move     = "Mover",
+        set_lock     = "Fijar posición",
+        set_reset    = "Restablecer posición",
+        toast_move_h = "Arrastra esta ventana",
+        toast_move_t = "Pulsa Fijar posición al acabar",
         unlocked_msg = "¡Nueva fase desbloqueada: %s!",
         all_msg      = "¡Has completado TODA la progresión!",
         tip_done     = "Progresión completada",
@@ -288,6 +302,31 @@ local STR = {
         next_btn     = "Siguiente",
         back_btn     = "Atrás",
         page_fmt     = "%d / 2",
+        m_dk_head       = "Como Caballero de la Muerte, todo el contenido de Vanilla se ha marcado como completado.",
+        m_blocked       = "No puedes entrar a %s. Requiere la Fase %d (%s). Tu fase actual es la %d (%s): te faltan %d por completar.",
+        m_blocked_area  = "Instancia bloqueada: completa la Fase %d primero.",
+        m_sys_on        = "El sistema de progresión ha sido ACTIVADO.",
+        m_sys_off       = "El sistema de progresión ha sido DESACTIVADO: ya no hay restricciones de entrada.",
+        m_status_on     = "Estado del sistema: ACTIVADO",
+        m_status_off    = "Estado del sistema: DESACTIVADO",
+        m_choose_disabled = "El sistema está desactivado: no hace falta elegir aventura.",
+        m_choose_locked = "Tu aventura ya está elegida y no se puede cambiar. Contacta con un GM.",
+        m_gm_only       = "Solo para GM.",
+        m_mode_reset    = "Elección de aventura reiniciada.",
+        m_mode_info     = "Tipo de aventura: %s (uso: .progreso aventura progresion o libre)",
+        m_add_usage     = "Uso: .progreso add <mapId> [dificultad]",
+        m_reset_done    = "Progreso reiniciado.",
+        m_usage         = "Uso: .progreso [sync / status / aventura progresion o libre / on / off / add <mapId> [dif] / reset]",
+        m_sum_disabled  = "El mod está DESACTIVADO: no hay restricciones de entrada.",
+        m_sum_mode      = "Tipo de aventura: %s",
+        m_sum_phase     = "Fase actual: %d - %s",
+        m_sum_all       = "Has completado TODAS las fases.",
+        m_sum_line      = "  Fase %d - %s: %d/%d",
+        lbl_prog        = "CON progresión",
+        lbl_free        = "LIBRE (sin progresión)",
+        lbl_none        = "sin elegir",
+        diff_normal     = "Normal",
+        diff_heroic     = "Heroico",
         confirm_prog = "¿Elegir |cffffd100Aventura con progresión|r?\n\nEsta elección es definitiva.",
         confirm_free = "¿Elegir |cffffd100Aventura libre (sin progresión)|r?\n\nEsta elección es definitiva.",
         ask_msg      = "Elige tu tipo de aventura (con o sin progresión): escribe /progreso.",
@@ -320,6 +359,20 @@ local STR = {
         synced       = "Synced: %s",
         updated      = "Updated: %s",
         done_msg     = "Instance completed: %s",
+        toast_done   = "Instance completed!",
+        toast_phase  = "Phase unlocked!",
+        toast_all    = "Progression complete!",
+        toast_test   = "Test dungeon",
+        tab_settings = "Settings",
+        set_lang     = "Language",
+        set_toast    = "Achievement popup",
+        set_hint     = "This is the window shown when you complete an instance. You can place it anywhere on the screen.",
+        set_test     = "Test",
+        set_move     = "Move",
+        set_lock     = "Lock position",
+        set_reset    = "Reset position",
+        toast_move_h = "Drag this window",
+        toast_move_t = "Click Lock position when done",
         unlocked_msg = "New phase unlocked: %s!",
         all_msg      = "You have completed ALL progression!",
         tip_done     = "Progression complete",
@@ -352,6 +405,31 @@ local STR = {
         next_btn     = "Next",
         back_btn     = "Back",
         page_fmt     = "%d / 2",
+        m_dk_head       = "As a Death Knight, all Vanilla content has been marked as completed.",
+        m_blocked       = "You cannot enter %s. It requires Phase %d (%s). Your current phase is %d (%s): %d left to complete.",
+        m_blocked_area  = "Instance locked: complete Phase %d first.",
+        m_sys_on        = "The progression system has been ENABLED.",
+        m_sys_off       = "The progression system has been DISABLED: there are no entry restrictions now.",
+        m_status_on     = "System status: ENABLED",
+        m_status_off    = "System status: DISABLED",
+        m_choose_disabled = "The system is disabled: there is no need to choose an adventure.",
+        m_choose_locked = "Your adventure is already chosen and cannot be changed. Contact a GM.",
+        m_gm_only       = "GM only.",
+        m_mode_reset    = "Adventure choice has been reset.",
+        m_mode_info     = "Adventure type: %s (usage: .progreso aventura progresion or libre)",
+        m_add_usage     = "Usage: .progreso add <mapId> [difficulty]",
+        m_reset_done    = "Progress has been reset.",
+        m_usage         = "Usage: .progreso [sync / status / aventura progresion or libre / on / off / add <mapId> [diff] / reset]",
+        m_sum_disabled  = "The mod is DISABLED: there are no entry restrictions.",
+        m_sum_mode      = "Adventure type: %s",
+        m_sum_phase     = "Current phase: %d - %s",
+        m_sum_all       = "You have completed ALL phases.",
+        m_sum_line      = "  Phase %d - %s: %d/%d",
+        lbl_prog        = "WITH progression",
+        lbl_free        = "FREE (no progression)",
+        lbl_none        = "not chosen",
+        diff_normal     = "Normal",
+        diff_heroic     = "Heroic",
         confirm_prog = "Choose |cffffd100Progression adventure|r?\n\nThis choice is permanent.",
         confirm_free = "Choose |cffffd100Free adventure (no progression)|r?\n\nThis choice is permanent.",
         ask_msg      = "Choose your adventure type (with or without progression): type /progreso.",
@@ -442,6 +520,9 @@ local ICON_NO = "|TInterface\\RaidFrame\\ReadyCheck-NotReady:14:14|t"
 
 local frame, titleText, modeText, phaseText, bar, barText, missingText, content, syncText, refreshBtn
 local tabButtons, langButtons = {}, {}
+local listBG, settingsPanel
+local sw = {}   -- widgets de la pestana de ajustes
+local SETTINGS_TAB = 4
 local rows = {}
 local nrows = 0
 MP.tab = 1
@@ -538,6 +619,17 @@ function MP.ApplyLang()
         if code == lang() then b:Disable() else b:Enable() end
     end
     updateSyncText()
+    if tabButtons[SETTINGS_TAB] then tabButtons[SETTINGS_TAB]:SetText(T("tab_settings")) end
+    if sw.langLabel then
+        sw.langLabel:SetText(T("set_lang"))
+        sw.toastLabel:SetText(T("set_toast"))
+        sw.hint:SetText(T("set_hint"))
+        sw.test:SetText(T("set_test"))
+        sw.reset:SetText(T("set_reset"))
+        local moving = MP.ToastIsMoving and MP.ToastIsMoving()
+        sw.move:SetText(moving and T("set_lock") or T("set_move"))
+    end
+    if MP.ToastRetext then MP.ToastRetext() end
     if MP.ApplyChoiceLang then MP.ApplyChoiceLang() end
 end
 
@@ -548,6 +640,15 @@ function MP.Refresh()
     for idx, b in ipairs(tabButtons) do
         if idx == MP.tab then b:Disable() else b:Enable() end
     end
+
+    if MP.tab == SETTINGS_TAB then
+        listBG:Hide()
+        settingsPanel:Show()
+        return
+    end
+    settingsPanel:Hide()
+    listBG:Show()
+    if MP.ToastMoveEnd then MP.ToastMoveEnd() end
 
     nrows = 0
     local y = 4
@@ -682,17 +783,17 @@ local function createUI()
     missingText:SetJustifyV("TOP")
 
     -- Pestañas
-    for idx, e in ipairs(EXPS) do
+    for idx = 1, SETTINGS_TAB do
         local b = CreateFrame("Button", "ModProgTab" .. idx, f, "UIPanelButtonTemplate")
-        b:SetSize(165, 24)
-        b:SetPoint("TOPLEFT", f, "TOPLEFT", 14 + (idx - 1) * 169, -120)
-        b:SetText(e.name)
+        b:SetSize(124, 24)
+        b:SetPoint("TOPLEFT", f, "TOPLEFT", 14 + (idx - 1) * 128, -120)
+        b:SetText(EXPS[idx] and EXPS[idx].name or "")
         b:SetScript("OnClick", function() selectTab(idx) end)
         tabButtons[idx] = b
     end
 
     -- Lista con scroll
-    local listBG = CreateFrame("Frame", nil, f)
+    listBG = CreateFrame("Frame", nil, f)
     listBG:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -150)
     listBG:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 40)
     listBG:SetBackdrop({
@@ -716,15 +817,56 @@ local function createUI()
     refreshBtn:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 16, 12)
     refreshBtn:SetScript("OnClick", requestSync)
 
+    -- Panel de ajustes (cuarta pestana)
+    settingsPanel = CreateFrame("Frame", nil, f)
+    settingsPanel:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -150)
+    settingsPanel:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 40)
+    settingsPanel:SetBackdrop({
+        bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+        tile = true, tileSize = 16, edgeSize = 14,
+        insets = { left = 3, right = 3, top = 3, bottom = 3 },
+    })
+    settingsPanel:SetBackdropColor(0, 0, 0, 0.6)
+    settingsPanel:Hide()
+
+    sw.langLabel = settingsPanel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    sw.langLabel:SetPoint("TOPLEFT", settingsPanel, "TOPLEFT", 16, -16)
+
     local langs = { { "es", "Español" }, { "en", "English" } }
     for idx, l in ipairs(langs) do
-        local b = CreateFrame("Button", "ModProgLang" .. l[1], f, "UIPanelButtonTemplate")
-        b:SetSize(76, 22)
-        b:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 128 + (idx - 1) * 80, 12)
+        local b = CreateFrame("Button", "ModProgLang" .. l[1], settingsPanel, "UIPanelButtonTemplate")
+        b:SetSize(100, 24)
+        b:SetPoint("TOPLEFT", settingsPanel, "TOPLEFT", 16 + (idx - 1) * 106, -44)
         b:SetText(l[2])
         b:SetScript("OnClick", function() MP.SetLang(l[1]) end)
         langButtons[l[1]] = b
     end
+
+    sw.toastLabel = settingsPanel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    sw.toastLabel:SetPoint("TOPLEFT", settingsPanel, "TOPLEFT", 16, -92)
+
+    sw.hint = settingsPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    sw.hint:SetPoint("TOPLEFT", settingsPanel, "TOPLEFT", 16, -118)
+    sw.hint:SetWidth(440)
+    sw.hint:SetJustifyH("LEFT")
+
+    sw.test = CreateFrame("Button", nil, settingsPanel, "UIPanelButtonTemplate")
+    sw.test:SetSize(110, 24)
+    sw.test:SetPoint("TOPLEFT", settingsPanel, "TOPLEFT", 16, -160)
+    sw.test:SetScript("OnClick", function() MP.ToastTest() end)
+
+    sw.move = CreateFrame("Button", nil, settingsPanel, "UIPanelButtonTemplate")
+    sw.move:SetSize(130, 24)
+    sw.move:SetPoint("LEFT", sw.test, "RIGHT", 6, 0)
+    sw.move:SetScript("OnClick", function() MP.ToastMoveToggle() end)
+
+    sw.reset = CreateFrame("Button", nil, settingsPanel, "UIPanelButtonTemplate")
+    sw.reset:SetSize(170, 24)
+    sw.reset:SetPoint("LEFT", sw.move, "RIGHT", 6, 0)
+    sw.reset:SetScript("OnClick", function() MP.ToastResetPos() end)
+
+    f:SetScript("OnHide", function() if MP.ToastMoveEnd then MP.ToastMoveEnd() end end)
 
     syncText = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     syncText:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -18, 16)
@@ -765,7 +907,11 @@ local INK     = { 0.20, 0.11, 0.03 }   -- tinta marron oscuro (texto sobre perga
 local INK_RED = { 0.45, 0.08, 0.02 }   -- titulos y avisos
 local INK_DIM = { 0.35, 0.25, 0.15 }
 
-local function ink(fs, c) fs:SetTextColor(c[1], c[2], c[3]) end
+local function ink(fs, c)
+    fs:SetTextColor(c[1], c[2], c[3])
+    fs:SetShadowOffset(0, 0)          -- sin sombra
+    fs:SetShadowColor(0, 0, 0, 0)
+end
 
 local function createChoiceUI()
     local f = CreateFrame("Frame", "ModProgChoiceFrame", UIParent)
@@ -997,14 +1143,244 @@ end
 ------------------------------------------------------------------------
 -- MENSAJES DEL SERVIDOR
 ------------------------------------------------------------------------
+-- Instancia con su dificultad, en el idioma elegido
+local function mapLabel(map, diff)
+    local i = INST_BY_MAP[map]
+    if not i then return tostring(map) end
+    local name = i[lang()]
+    local lbl = ""
+    if i.kind == "r" and i.exp == 3 then
+        lbl = RAID_DIFF[diff] or ""
+    elseif i.kind == "d" and i.exp > 1 then
+        lbl = (diff == 1) and T("diff_heroic") or T("diff_normal")
+    end
+    if lbl ~= "" then name = name .. " (" .. lbl .. ")" end
+    return name
+end
+
+local function say(color, text)
+    DEFAULT_CHAT_FRAME:AddMessage("|cff" .. color .. "[" .. T("title") .. "] " .. text .. "|r")
+end
+
+------------------------------------------------------------------------
+-- AVISO ESTILO LOGRO (toast)
+-- Ventanita con el aspecto de la alerta de logros de WotLK. Si llegan varios
+-- avisos seguidos se encolan y salen uno detras de otro. Click = cerrar.
+------------------------------------------------------------------------
+local TOAST_FADE_IN, TOAST_HOLD, TOAST_FADE_OUT = 0.35, 5, 1
+local toast
+local toastQueue = {}
+
+local function toastNext()
+    local t = table.remove(toastQueue, 1)
+    if not t then
+        if toast then toast:Hide() end
+        return
+    end
+    toast.moveMode = false
+    toast.header:SetText(t.header)
+    toast.name:SetText(t.text)
+    toast.icon:SetTexture(t.icon)
+    toast.elapsed = 0
+    toast:SetAlpha(0)
+    toast:Show()
+    if t.sound then PlaySound(t.sound) end
+end
+
+local function createToast()
+    local f = CreateFrame("Frame", "ModProgresionToast", UIParent)
+    f:SetWidth(300); f:SetHeight(88)
+    f:SetFrameStrata("FULLSCREEN_DIALOG")
+    f:EnableMouse(true)
+    f:SetMovable(true)
+    f:SetClampedToScreen(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", function(self) if self.moveMode then self:StartMoving() end end)
+    f:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local p, _, rp, x, y = self:GetPoint()
+        if p then db.toastPos = { p, rp or p, x or 0, y or 0 } end
+    end)
+    f:Hide()
+
+    local bg = f:CreateTexture(nil, "BACKGROUND")
+    bg:SetAllPoints(f)
+    bg:SetTexture("Interface\\AchievementFrame\\UI-Achievement-Alert-Background")
+    bg:SetTexCoord(0, 0.605, 0, 0.703)
+
+    f.icon = f:CreateTexture(nil, "ARTWORK")
+    f.icon:SetWidth(40); f.icon:SetHeight(40)
+    f.icon:SetPoint("LEFT", f, "LEFT", 23, 0)
+    f.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+
+    local ring = f:CreateTexture(nil, "OVERLAY")
+    ring:SetWidth(72); ring:SetHeight(72)
+    ring:SetPoint("CENTER", f.icon, "CENTER", 0, 0)
+    ring:SetTexture("Interface\\AchievementFrame\\UI-Achievement-IconFrame")
+    ring:SetTexCoord(0, 0.5625, 0, 0.5625)
+
+    f.header = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    f.header:SetPoint("TOP", f, "TOP", 24, -20)
+    f.header:SetWidth(200)
+
+    f.name = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightMedium")
+    f.name:SetPoint("TOP", f.header, "BOTTOM", 0, -6)
+    f.name:SetWidth(200)
+
+    f:SetScript("OnMouseUp", function(self) self.elapsed = TOAST_FADE_IN + TOAST_HOLD end)
+    f:SetScript("OnUpdate", function(self, dt)
+        if self.moveMode then self:SetAlpha(1) return end
+        local e = (self.elapsed or 0) + dt
+        self.elapsed = e
+        if e < TOAST_FADE_IN then
+            self:SetAlpha(e / TOAST_FADE_IN)
+        elseif e < TOAST_FADE_IN + TOAST_HOLD then
+            self:SetAlpha(1)
+        elseif e < TOAST_FADE_IN + TOAST_HOLD + TOAST_FADE_OUT then
+            self:SetAlpha(1 - (e - TOAST_FADE_IN - TOAST_HOLD) / TOAST_FADE_OUT)
+        else
+            self:Hide()
+            toastNext()
+        end
+    end)
+    return f
+end
+
+local function toastApplyPos()
+    toast:ClearAllPoints()
+    local p = db.toastPos
+    if p and p[1] then
+        toast:SetPoint(p[1], UIParent, p[2] or p[1], p[3] or 0, p[4] or 0)
+    else
+        toast:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 200)
+    end
+end
+
+local function getToast()
+    if not toast then
+        toast = createToast()
+        toastApplyPos()
+    end
+    return toast
+end
+
+function MP.ToastIsMoving() return toast and toast.moveMode and true or false end
+
+function MP.ToastRetext()
+    if toast and toast.moveMode then
+        toast.header:SetText(T("toast_move_h"))
+        toast.name:SetText(T("toast_move_t"))
+    end
+end
+
+function MP.ToastMoveEnd()
+    if not (toast and toast.moveMode) then return end
+    toast.moveMode = false
+    toast:Hide()
+    if sw.move then sw.move:SetText(T("set_move")) end
+    toastNext()
+end
+
+function MP.ToastMoveToggle()
+    getToast()
+    if toast.moveMode then
+        MP.ToastMoveEnd()
+        return
+    end
+    toast.moveMode = true
+    toast.icon:SetTexture("Interface\\Icons\\INV_Misc_Bone_HumanSkull_01")
+    MP.ToastRetext()
+    toast:SetAlpha(1)
+    toast:Show()
+    sw.move:SetText(T("set_lock"))
+end
+
+function MP.ToastResetPos()
+    db.toastPos = nil
+    getToast()
+    toastApplyPos()
+end
+
+local lastToastKey, lastToastTime = nil, 0
+
+-- kind: "done" | "phase" | "all"; force = true salta el filtro de duplicados
+function MP.Toast(kind, text, force)
+    getToast()
+    -- el mismo aviso dos veces seguidas en pocos segundos se ignora (evita avisos superpuestos)
+    local key = kind .. ":" .. tostring(text)
+    local now = GetTime()
+    if not force and key == lastToastKey and (now - lastToastTime) < 10 then return end
+    lastToastKey, lastToastTime = key, now
+    local header = (kind == "phase") and T("toast_phase")
+                or (kind == "all") and T("toast_all") or T("toast_done")
+    table.insert(toastQueue, {
+        header = header,
+        text   = text,
+        icon   = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
+        sound  = (kind == "done") and "QUESTCOMPLETED" or "LevelUp",
+    })
+    if not toast:IsShown() then toastNext() end
+end
+
+function MP.ToastTest()
+    MP.Toast("done", T("toast_test"), true)
+    MP.Toast("phase", PH(1, "name"), true)
+end
+
+-- Avisos del servidor "MSG|codigo|args": el servidor manda el codigo y el texto lo pone el addon
+local SRVMSG = {}
+SRVMSG.dk_head         = function() say("ffd100", T("m_dk_head")) end
+SRVMSG.sys_on          = function() say("00ff00", T("m_sys_on")) end
+SRVMSG.sys_off         = function() say("ff8000", T("m_sys_off")) end
+SRVMSG.status          = function(on) if on == "1" then say("00ff00", T("m_status_on")) else say("ff8000", T("m_status_off")) end end
+SRVMSG.choose_disabled = function() say("ff8000", T("m_choose_disabled")) end
+SRVMSG.choose_locked   = function() say("ff0000", T("m_choose_locked")) end
+SRVMSG.gm_only         = function() say("ff0000", T("m_gm_only")) end
+SRVMSG.mode_reset      = function() say("ffffff", T("m_mode_reset")) end
+SRVMSG.add_usage       = function() say("ffffff", T("m_add_usage")) end
+SRVMSG.reset_done      = function() say("ffffff", T("m_reset_done")) end
+SRVMSG.usage           = function() say("ffffff", T("m_usage")) end
+SRVMSG.mode_info       = function(m)
+    local label = (m == "1") and T("lbl_prog") or ((m == "0") and T("lbl_free") or T("lbl_none"))
+    say("ffffff", T("m_mode_info", label))
+end
+SRVMSG.blocked = function(map, diff, req, cur, missing)
+    map, diff = tonumber(map) or 0, tonumber(diff) or 0
+    req, cur, missing = tonumber(req) or 1, tonumber(cur) or 1, tonumber(missing) or 0
+    if not PHASES[req] or not PHASES[cur] then return end
+    say("ff0000", T("m_blocked", mapLabel(map, diff), req, PH(req, "name"), cur, PH(cur, "name"), missing))
+    UIErrorsFrame:AddMessage(T("m_blocked_area", cur), 1, 0.1, 0.1, 1, 3)
+end
+SRVMSG.summary = function()
+    if MP.state == "disabled" then say("ff8000", T("m_sum_disabled")) end
+    local label = (MP.mode == 1) and T("lbl_prog") or ((MP.mode == 0) and T("lbl_free") or T("lbl_none"))
+    say("ffffff", T("m_sum_mode", label))
+    local cur = currentPhase()
+    if cur > #PHASES then
+        say("ffd100", T("m_sum_all"))
+    else
+        say("ffd100", T("m_sum_phase", cur, PH(cur, "name")))
+    end
+    for p = 1, #PHASES do
+        local d, t = phaseCounts(db.done, p)
+        local color = (d == t) and "00ff00" or ((p <= cur) and "ffffff" or "808080")
+        DEFAULT_CHAT_FRAME:AddMessage("|cff" .. color .. T("m_sum_line", p, PH(p, "name"), d, t) .. "|r")
+    end
+end
+
 local function onServerMessage(msg)
-    local cmd, a, b, c = strsplit("|", msg)
+    local cmd, a, b, c, d, e, f = strsplit("|", msg)
 
     waitLeft = nil  -- el servidor ha respondido
     if cmd == "STATUS" then
         MP.state = (a == "0") and "disabled" or "ok"
         if MP.state == "disabled" then MP.HideChoice() end
         MP.Refresh()
+        return
+    end
+    if cmd == "MSG" then
+        local h = SRVMSG[a]
+        if h then h(b, c, d, e, f) end
         return
     end
     if cmd == "MODE" then
@@ -1059,19 +1435,20 @@ local function onServerMessage(msg)
         db.done[a] = true
         db.phase = tonumber(b) or computePhase(db.done)
 
-        local map = tonumber(strmatch(a, "^(%d+):"))
-        local i = map and INST_BY_MAP[map]
-        local name = i and i[lang()] or a
+        local mapS, diffS = strmatch(a, "^(%d+):(%d+)$")
+        local map = tonumber(mapS)
+        local name = map and INST_BY_MAP[map] and mapLabel(map, tonumber(diffS) or 0) or a
         DEFAULT_CHAT_FRAME:AddMessage("|cff00ff00[" .. T("title") .. "]|r " .. T("done_msg", name))
-        UIErrorsFrame:AddMessage(T("done_msg", name), 0, 1, 0, 1, 3)
-        PlaySound("QUESTCOMPLETED")
+        MP.Toast("done", name)
 
         if db.phase > before then
             if db.phase > #PHASES then
                 DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[" .. T("title") .. "] " .. T("all_msg") .. "|r")
+                MP.Toast("all", T("all_msg"))
             else
                 DEFAULT_CHAT_FRAME:AddMessage("|cffffd100[" .. T("title") .. "] "
                     .. T("unlocked_msg", PH(db.phase, "name")) .. "|r")
+                MP.Toast("phase", PH(db.phase, "name"))
             end
         end
         MP.syncKind, MP.syncTime = "updated", date("%H:%M:%S")
@@ -1104,10 +1481,14 @@ ef:SetScript("OnEvent", function(self, event, ...)
         createMinimapButton()
         MP.Refresh()
         -- Si el servidor no ha enviado datos en unos segundos, los pedimos
-        local waited = 0
+        local waited, helloSent = 0, false
         local w = CreateFrame("Frame")
         w:SetScript("OnUpdate", function(s, elapsed)
             waited = waited + elapsed
+            if not helloSent and waited >= 2 then
+                helloSent = true
+                SendChatMessage(".progreso hello", "SAY")   -- silencioso: el servidor marca que tenemos el addon
+            end
             if waited >= 8 then
                 s:SetScript("OnUpdate", nil)
                 if not synced then requestSync() end
@@ -1132,6 +1513,8 @@ SlashCmdList["MODPROGRESION"] = function(arg)
         requestSync()
     elseif arg == "es" or arg == "en" then
         MP.SetLang(arg)
+    elseif arg == "test" then
+        MP.ToastTest()
     else
         MP.Toggle()
     end
